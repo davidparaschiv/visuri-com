@@ -1,3 +1,11 @@
+// Count the page view without reading the cross-origin response or delaying startup.
+void fetch('https://mjksxhimhginciznfksv.supabase.co/functions/v1/visit', {
+  method: 'GET',
+  mode: 'no-cors',
+  cache: 'no-store',
+  keepalive: true
+}).catch(() => {})
+
 const select = selector => document.querySelector(selector)
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
 const hero = select('.hero')
