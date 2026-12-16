@@ -67,7 +67,7 @@ function render(site, file, source, assets) {
   <meta name="description" content="${e(desc)}">
   <meta name="robots" content="${meta.index === false ? 'noindex' : 'index'},follow">
   <link rel="canonical" href="${url}">
-  <link rel="icon" type="image/svg+xml" href="${root}assets/favicon.svg">
+  <link rel="icon" type="image/png" href="${root}assets/floare-cupru.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="${e(site.name)}">
   <meta property="og:title" content="${e(title)}">

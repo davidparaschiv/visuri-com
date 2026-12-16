@@ -7,8 +7,8 @@ const header = select('#bar')
 if (!select('link[rel="icon"]')) {
   const icon = document.createElement('link')
   icon.rel = 'icon'
-  icon.type = 'image/svg+xml'
-  icon.href = 'assets/favicon.svg'
+  icon.type = 'image/png'
+  icon.href = 'assets/floare-cupru.png'
   document.head.append(icon)
 }
 

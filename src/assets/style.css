@@ -42,12 +42,7 @@ a, button, .credit, .menu, .model, .finishes, .finish, #bar, .categories {
 #bar.solid { background: var(--paper); color: #141412 }
 #bar a { min-height: 44px; gap: .32em }
 .brand { font-size: clamp(20px, 5.6vw, 27px); font-weight: 750; letter-spacing: -.065em }
-.brand i {
-  width: 1.32em;
-  height: 1em;
-  background: currentColor;
-  clip-path: polygon(0 0, 30% 0, 50% 40%, 70% 0, 100% 0, 50% 100%);
-}
+.brand img { width: 1.32em; height: 1.32em; object-fit: contain }
 .write { font-size: clamp(14px, 4vw, 19px); letter-spacing: -.04em; font-weight: 600; white-space: nowrap }
 .tiktok { width: 1.25em; height: 1.25em; fill: currentColor }
 @media (max-width: 359px) {
