@@ -242,25 +242,6 @@ input[type=range] {
 }
 
 /* Axis */
-.axis {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-evenly;
-  gap: 10px;
-  background: #060606;
-  font: 16px/1.2 "Courier New", monospace;
-  padding: 24px var(--pad);
-}
-.model, .finishes, .finish { width: 100% }
-.model h2 { font: 900 clamp(36px, 9vw, 68px)/1 Arial, sans-serif; letter-spacing: -.08em; transform: scaleX(1.25); transform-origin: left }
-.model span { font-size: clamp(17px, 4vw, 24px) }
-.viewer {
-  position: relative;
-  width: min(98vw, 54svh, 740px);
-  aspect-ratio: 1;
-  mix-blend-mode: screen;
-}
 .viewer canvas { opacity: 0; transition: opacity .4s }
 .ready canvas { opacity: 1 }
 .viewer img { transition: filter .35s, opacity .4s }
@@ -268,31 +249,61 @@ input[type=range] {
 .viewer.ready { cursor: grab; user-select: none; touch-action: pan-y }
 .viewer.ready:active { cursor: grabbing }
 .viewer input:disabled { display: none }
-.orbit {
-  width: 155px;
-  height: 45px;
-  border: 1px solid #fffc;
-  border-radius: 50%;
-  justify-content: center;
-  font-size: 20px;
-  position: relative;
-}
-.orbit::after { content: "➝"; position: absolute; bottom: -7px; right: 28px; rotate: -11deg }
 .orbit:disabled { visibility: hidden }
-.finishes {
-  gap: clamp(13px, 3vw, 22px);
-  border-block: 1px solid #ffffff50;
-  padding-block: 20px;
-  justify-content: flex-end;
-}
-.finishes span { margin-right: auto }
-.finishes button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #fff3 }
+.axis .orbit[hidden] { display: none }
 .finishes button:nth-of-type(1) { background: conic-gradient(#888, white, #858585, #fff, #888) }
 .finishes button:nth-of-type(2) { background: linear-gradient(130deg,#65676b,#191919) }
 .finishes button:nth-of-type(3) { background: linear-gradient(130deg,#ff9944,#e44902) }
-.finishes [aria-pressed=true] { outline: 2px solid white; outline-offset: 4px }
-.finish { text-transform: uppercase; font-size: 14px; letter-spacing: .12em }
-.finish i { height: 26px; width: 33px; background: repeating-linear-gradient(90deg,white 0 3px,transparent 3px 7px); clip-path: polygon(0 60%, 100% 0, 100% 100%, 0 100%) }
+.axis {
+  display: grid;
+  grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr);
+  grid-template-areas: "model stage" "intro stage" "options stage" "swatches stage";
+  grid-template-rows: auto auto auto auto;
+  align-content: center;
+  align-items: center;
+  justify-items: stretch;
+  gap: 20px clamp(36px, 6vw, 104px);
+  padding: 64px clamp(30px, 7vw, 116px);
+  color: #24231f;
+  background: #f4f1eb;
+  font: inherit;
+}
+.axis .model { grid-area: model; max-width: none; gap: 14px; justify-content: flex-start }
+.axis .wordmark { font-weight: 750; font-size: 15px; letter-spacing: .13em; text-transform: uppercase }
+.axis .model-code { color: #5f5447; font: 600 12px/1.2 "Helvetica Neue", sans-serif; border-left: 1px solid #c8bfb2; padding-left: 14px }
+.axis-intro { grid-area: intro }
+.axis-intro h2 { font: 400 clamp(50px, 5.6vw, 94px)/.93 Georgia, serif; letter-spacing: -.075em; max-width: 8em }
+.axis-intro p { margin-top: 21px; max-width: 31ch; font-size: clamp(15px, 1.35vw, 18px); line-height: 1.55; color: #565047 }
+.axis .viewer {
+  position: relative;
+  grid-area: stage;
+  align-self: stretch;
+  width: 100%;
+  min-width: 0;
+  min-height: 440px;
+  aspect-ratio: 1;
+  border-radius: 22px;
+  overflow: hidden;
+  mix-blend-mode: normal;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 63% 28%, #443c30, #24231f 48%, #161614 83%);
+}
+.axis .viewer img, .axis .viewer canvas { object-fit: contain; mix-blend-mode: screen; padding: 4% }
+.axis .orbit { grid-area: stage; place-self: end center; z-index: 1; margin: 20px; width: auto; height: auto; padding: 9px 16px; border-radius: 99px; font-size: 13px; color: #f4f1eb; background: #181714b3; border-color: #ffffff3d }
+.axis .orbit::after { content: none }
+.axis .finish { grid-area: options; justify-content: flex-start; gap: 12px; border-top: 1px solid #cfc7bc; padding-top: 18px; margin-top: 14px; text-transform: none; letter-spacing: normal }
+.axis .finish span { color: #625a4f }
+.axis .finishes { grid-area: swatches; justify-content: flex-start; gap: 14px; border: 0; padding-block: 0 }
+.axis .finishes button { flex: 0 0 44px; height: 44px; border: 3px solid #f4f1eb }
+.axis .finishes [aria-pressed=true] { outline: 1px solid #373027; outline-offset: 0 }
+@media(max-width: 760px) {
+  .axis { grid-template-columns: minmax(0,1fr); grid-template-areas: "model" "intro" "stage" "options" "swatches"; grid-template-rows: auto; padding: 24px; gap: 14px }
+  .axis-intro h2 { font-size: 53px }
+  .axis-intro p { margin-top: 10px }
+  .axis .viewer { min-height: 0; border-radius: 15px }
+  .axis .finish { margin-top: 0; padding-top: 12px }
+  .axis .orbit { margin: 12px }
+}
 
 #oferta {
   scroll-margin-top: var(--bar);
@@ -356,7 +367,7 @@ footer h2 { font-size: clamp(46px, 13vw, 106px) }
   .hero h1 { font-size: min(9vw, 17svh); text-align: left }
   .landscape { height: min(100vw, 210svh) }
   .landscape img { object-fit: fill }
-  .limone, .axis {
+  .limone {
     display: grid;
     grid-template-columns: 1fr 1fr;
     column-gap: 4vw;
@@ -366,13 +377,9 @@ footer h2 { font-size: clamp(46px, 13vw, 106px) }
     row-gap: 5svh;
   }
   .limone h2 img { width: min(42vw, 62svh) }
-  .plate, .viewer { width: min(42vw, 73svh); grid-area: 1 / 2 / 4 / 3 }
+  .plate { width: min(42vw, 73svh); grid-area: 1 / 2 / 4 / 3 }
   .menu, .categories { width: min(40vw, 510px) }
   .menu h3 { font-size: min(3.6vw, 44px) }
-  .orbit { grid-area: 4 / 2 }
-  .axis { row-gap: 1.5svh }
-  .viewer { width: min(43vw, 68svh) }
-  .finish, .model, .finishes { max-width: 490px }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto }
