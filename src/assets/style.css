@@ -134,8 +134,8 @@ em { display: block; font-weight: normal }
   z-index: -1;
   background: linear-gradient(#10120f4a, transparent 38%, transparent 58%, #031617ae);
 }
-.forma h2 { font: italic 400 clamp(44px, 10vw, 72px)/1 var(--serif); letter-spacing: -.07em }
-.house-title h3 { font: 400 clamp(56px, 13vw, 116px)/1 var(--serif); letter-spacing: -.06em }
+.house-title { margin-top: auto }
+.house-title h2 { font: 400 clamp(56px, 13vw, 116px)/1 var(--serif); letter-spacing: -.06em }
 .house-title p { font-size: clamp(17px, 4vw, 22px); margin-top: 6px }
 .split {
   position: absolute;
