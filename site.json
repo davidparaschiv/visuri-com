@@ -1,0 +1,13 @@
+{
+  "name": "Visuri Web",
+  "domain": "visuriweb.com",
+  "lang": "ro",
+  "style": "solstitiu",
+  "image": "lake.webp",
+  "pages": {
+    "index.html": {
+      "title": "Visuri Web — Site-uri de prezentare animate",
+      "description": "Site de prezentare la 300 € pentru mobil și desktop, cu animații personalizate, configurarea găzduirii web și publicare pe domeniul tău. Vezi proiectele Visuri Web."
+    }
+  }
+}
