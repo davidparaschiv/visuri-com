@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://visuriweb.com/sitemap.xml
