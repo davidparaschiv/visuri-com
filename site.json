@@ -4,10 +4,12 @@
   "lang": "ro",
   "style": "solstitiu",
   "image": "lake.webp",
+  "imageAlt": "Peisaj cu lac și munți, din pagina de prezentare Visuri Web",
+  "organizationId": "#studio",
   "pages": {
     "index.html": {
-      "title": "Visuri Web — Site-uri de prezentare animate",
-      "description": "Site de prezentare la 300 € pentru mobil și desktop, cu animații personalizate, configurarea găzduirii web și publicare pe domeniul tău. Vezi proiectele Visuri Web."
+      "title": "Creare site-uri de prezentare pentru firme | Visuri Web",
+      "description": "Site de prezentare pentru firma ta la 300 €, cu design adaptat la mobil, animații personalizate, SEO pentru Google și publicare pe domeniul tău."
     }
   }
 }

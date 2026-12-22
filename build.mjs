@@ -37,6 +37,23 @@ const elementText = (html,tag) => cleanText(html.match(new RegExp(
 const encodePath = file => file.split('/').map(encodeURIComponent).join('/')
 const sha = data => createHash('sha256').update(data).digest('hex')
 
+function robots(domain) {
+  // Keep the existing public crawl policy for unlisted agents as well.
+  return `# Traditional and AI search
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://${domain}/sitemap.xml
+`
+}
+
 function render(site, file, source, assets) {
   const root = '../'.repeat(file.split('/').length-1) || './'
   const url = 'https://' + site.domain + '/' + encodePath(file.replace(/(^|\/)index\.html$/, '$1'))
@@ -53,7 +70,10 @@ function render(site, file, source, assets) {
   const social = image ? 'https://'+site.domain+'/assets/'+encodePath(image) : ''
   const type = file === 'index.html' ? 'WebSite' : 'WebPage'
   const schema = JSON.stringify({'@context':'https://schema.org','@type':type,
-    name:title, description:desc, url, inLanguage:site.lang, image:social || undefined})
+    '@id':url+(type === 'WebSite' ? '#website' : '#webpage'),
+    name:type === 'WebSite' ? site.name : title,
+    description:desc, url, inLanguage:site.lang, image:social || undefined,
+    publisher:site.organizationId ? {'@id':'https://'+site.domain+'/'+site.organizationId} : undefined})
     .replaceAll('<','\\u003c')
   const e = escape
   const font = site.font ? 'https://fonts.googleapis.com/css2?family='+
@@ -65,7 +85,7 @@ function render(site, file, source, assets) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${e(title)}</title>
   <meta name="description" content="${e(desc)}">
-  <meta name="robots" content="${meta.index === false ? 'noindex' : 'index'},follow">
+  <meta name="robots" content="${meta.index === false ? 'noindex,follow' : 'index,follow,max-image-preview:large'}">
   <link rel="canonical" href="${url}">
   <link rel="icon" type="image/png" href="${root}assets/floare-cupru.png">
   <meta property="og:type" content="website">
@@ -74,10 +94,12 @@ function render(site, file, source, assets) {
   <meta property="og:description" content="${e(desc)}">
   <meta property="og:url" content="${url}">
   ${social ? `<meta property="og:image" content="${social}">` : ''}
+  ${social && site.imageAlt ? `<meta property="og:image:alt" content="${e(site.imageAlt)}">` : ''}
   <meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}">
   <meta name="twitter:title" content="${e(title)}">
   <meta name="twitter:description" content="${e(desc)}">
   ${social ? `<meta name="twitter:image" content="${social}">` : ''}
+  ${social && site.imageAlt ? `<meta name="twitter:image:alt" content="${e(site.imageAlt)}">` : ''}
   <script type="application/ld+json">${schema}</script>
   ${font ? `<link rel="stylesheet" href="${e(font)}" media="print" onload="this.media='all'">` : ''}
   <link rel="stylesheet" href="${root}assets/style.css">
@@ -116,7 +138,7 @@ export function build(dir) {
   }
   output.set('CNAME',site.domain+'\n')
   output.set('.nojekyll','')
-  output.set('robots.txt',`User-agent: *\nAllow: /\nSitemap: https://${site.domain}/sitemap.xml\n`)
+  output.set('robots.txt',robots(site.domain))
   output.set('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${entries.join('\n')}
