@@ -4,12 +4,52 @@
   "lang": "ro",
   "style": "solstitiu",
   "image": "lake.webp",
-  "imageAlt": "Peisaj cu lac și munți, din pagina de prezentare Visuri Web",
+  "imageAlt": "O ușă spre răsărit, în mijlocul unui lac de munte, de la Visuri Web",
   "organizationId": "#studio",
+  "company": {
+    "legalName": "DA AGENTIA S.R.L.",
+    "taxID": "55718653",
+    "registration": "J2026058274000",
+    "street": "Strada Grințieșului nr. 3",
+    "city": "București",
+    "district": "Sector 6",
+    "phone": "+40770278982",
+    "email": "ana@visuriweb.com",
+    "tiktok": "https://www.tiktok.com/@anadesigncreativ"
+  },
   "pages": {
     "index.html": {
+      "label": "Acasă",
       "title": "Creare site-uri de prezentare pentru firme | Visuri Web",
-      "description": "Site de prezentare pentru firma ta la 300 €, cu design adaptat la mobil, animații personalizate, SEO pentru Google și publicare pe domeniul tău."
+      "description": "Creăm site-uri de prezentare pentru afaceri, cu design pentru mobil și desktop, animații și SEO. Explorează proiectele Visuri Web și oferta de 300 €."
+    },
+    "proiecte/index.html": {
+      "label": "Proiecte",
+      "title": "Portofoliu web design și exemple interactive | Visuri Web",
+      "description": "Descoperă site-ul Advent for Love pe mobil și desktop. Încearcă trei concepte interactive pentru arhitectură, restaurante și prezentarea unui produs.",
+      "image": "advent-desktop.webp",
+      "imageAlt": "Pagina Advent for Love pe desktop, proiect realizat de Visuri Web"
+    },
+    "oferta/index.html": {
+      "label": "Ofertă",
+      "title": "Site de prezentare la 300 € – ofertă și întrebări | Visuri Web",
+      "description": "Vezi ce include un site de prezentare la 300 €, cum funcționează avansul de 20%, ce costuri anuale există și cum stabilim termenul de livrare."
+    },
+    "despre-noi/index.html": {
+      "label": "Despre noi",
+      "type": "AboutPage",
+      "title": "Despre Visuri Web – studio de web design din București",
+      "description": "Află cum lucrăm, de la prima discuție la publicarea site-ului tău. Vezi datele firmei DA AGENTIA S.R.L. din București, care operează Visuri Web."
+    },
+    "contact/index.html": {
+      "label": "Contact",
+      "type": "ContactPage",
+      "title": "Contact – discută despre site-ul afacerii tale | Visuri Web",
+      "description": "Scrie-ne pe WhatsApp, e-mail sau TikTok. Spune-ne ce face firma ta și discutăm despre design, disponibilitate și publicarea site-ului."
+    },
+    "confidentialitate/index.html": {
+      "title": "Confidențialitate și contact | Visuri Web",
+      "description": "Cum folosește Visuri Web informațiile din mesajele tale, ce servicii externe apar pe site și unde ne poți scrie despre datele tale."
     }
   }
 }

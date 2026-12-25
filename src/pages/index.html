@@ -1,147 +1,51 @@
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "@id": "https://visuriweb.com/#studio",
-  "name": "Visuri Web",
-  "legalName": "DA AGENTIA SRL",
-  "url": "https://visuriweb.com/",
-  "logo": "https://visuriweb.com/assets/floare-cupru.png",
-  "email": "ana@visuriweb.com",
-  "sameAs": ["https://www.tiktok.com/@anadesigncreativ"],
-  "makesOffer": {
-    "@type": "Offer",
-    "url": "https://visuriweb.com/#oferta",
-    "price": "300",
-    "priceCurrency": "EUR",
-    "itemOffered": {
-      "@type": "Service",
-      "@id": "https://visuriweb.com/#site-de-prezentare",
-      "provider": {"@id": "https://visuriweb.com/#studio"},
-      "name": "Creare site de prezentare",
-      "description": "Site de prezentare pentru firme, adaptat la mobil și desktop, cu animații personalizate, SEO pentru Google, configurarea găzduirii și publicare pe domeniul clientului."
-    }
-  }
-}
-</script>
-<header id="bar">
-  <a class="brand" href="#acasa" aria-label="Visuri Web, începutul paginii">
-    <img src="assets/floare-cupru.png" width="32" height="32" alt="">Visuri Web
-  </a>
-  <a class="write" href="https://www.tiktok.com/@anadesigncreativ" target="_blank" rel="noopener noreferrer">
-    <svg class="tiktok" viewBox="0 0 24 24" aria-hidden="true">
-      <path id="tiktok-mark" d="M13 2h3.6a5.4 5.4 0 0 0 5.4 5.4V11a9 9 0 0 1-5.4-1.8v6.2A6.8 6.8 0 1 1 9.8 8.6c.4 0 .8.03 1.2.1v3.75a3.2 3.2 0 1 0 2 2.95Z"/>
-    </svg>
-    Scrie-ne pe Tiktok
-  </a>
-</header>
-<main>
-  <section id="acasa" class="hero">
-    <div class="landscape" aria-hidden="true">
-      <img src="assets/lake.webp" fetchpriority="high" alt="">
-      <canvas id="water"></canvas>
-    </div>
+<section id="acasa" class="hero">
+  <div class="landscape" aria-hidden="true">
+    <img src="{{root}}assets/lake.webp" fetchpriority="high" alt="">
+    <canvas id="water"></canvas>
+  </div>
+  <div class="hero-copy">
     <h1>Site-uri <em>de vis.</em></h1>
-    <a class="pill" href="#proiecte">Vezi proiectele <span aria-hidden="true">↓</span></a>
-  </section>
-
-  <div id="proiecte" role="region" aria-label="Proiecte demonstrative">
-    <section class="forma project" id="forma" aria-labelledby="forma-title">
-      <img class="house" src="assets/night.webp" loading="lazy" alt="Casa Olive seara, cu ferestre luminate și reflexii în apă">
-      <img class="house day" src="assets/villa.webp" loading="lazy" alt="Casa Olive, cu fațadă din travertin și piscină, la apus">
-      <div class="house-title">
-        <h2 id="forma-title">Casa Olive</h2>
-        <p>Studio de arhitectură</p>
-      </div>
-      <div class="split" aria-hidden="true">
-        <span>Zi</span><span>Noapte</span>
-        <b>‹ ›</b>
-      </div>
-      <input type="range" min="0" max="100" value="55" id="light" aria-label="Compară imaginea de zi cu cea de noapte">
-    </section>
-
-    <section class="limone project" id="limone" aria-labelledby="limone-title">
-      <h2 id="limone-title"><img src="assets/limone.webp" loading="lazy" alt="Limone"></h2>
-      <div class="categories" role="group" aria-label="Categorii de preparate">
-        <button aria-pressed="true">Paste</button>
-        <button aria-pressed="false">Pizza</button>
-        <button aria-pressed="false">Desert</button>
-      </div>
-      <div class="plate">
-        <img id="dish" src="assets/dish-0.webp" alt="Pappardelle" loading="lazy" draggable="false">
-      </div>
-      <div class="menu">
-        <button class="prev" aria-label="Preparatul anterior">←</button>
-        <div aria-live="polite" aria-atomic="true">
-          <h3>Pappardelle</h3>
-          <p>Roșii, busuioc, parmezan</p>
-        </div>
-        <button class="next" aria-label="Preparatul următor">→</button>
-      </div>
-    </section>
-
-    <section class="axis project" id="axis" aria-labelledby="axis-title">
-      <div class="model"><span class="wordmark">Oriselm Audio</span><span class="model-code">HX–01</span></div>
-      <div class="axis-intro">
-        <h2 id="axis-title">Sunet de studio.</h2>
-        <p>Descoperă căștile HX–01 din orice unghi și alege finisajul care ți se potrivește.</p>
-      </div>
-      <div class="viewer">
-        <img loading="lazy" src="assets/axis.webp" alt="Căști de studio Oriselm Audio HX–01">
-        <canvas aria-hidden="true"></canvas>
-        <input type="range" min="0" max="360" value="0" aria-label="Rotește căștile" disabled>
-      </div>
-      <button class="orbit" aria-label="Rotește căștile la 360 de grade" disabled>Rotește 360°</button>
-      <div class="finishes" role="group" aria-label="Finisajul căștilor">
-        <button aria-label="Argintiu" aria-pressed="true" data-color="#dadce0"></button>
-        <button aria-label="Grafit" aria-pressed="false" data-color="#53575d"></button>
-        <button aria-label="Portocaliu" aria-pressed="false" data-color="#f16b25"></button>
-      </div>
-      <div class="finish">Finisaj <span aria-live="polite">Argintiu</span></div>
-    </section>
+    <p>Creăm site-uri de prezentare pentru afacerea ta, pe mobil și desktop.</p>
   </div>
-  <section id="oferta" aria-labelledby="plan-title">
-    <div>
-      <h2 id="plan-title">Site de <em>prezentare</em></h2>
-      <p class="price">300 €</p>
-      <p>Creăm site-uri de prezentare pentru firme, cu design adaptat la mobil și animații personalizate.</p>
-    </div>
-    <div>
-      <ul>
-        <li>Crearea site-ului pentru mobil și desktop</li>
-        <li>Animații personalizate</li>
-        <li>Configurarea găzduirii web</li>
-        <li>Publicarea pe domeniul tău</li>
-        <li>Promovare Google prin SEO</li>
-        <li>Opțional: adresă de e-mail de firmă la 1 euro pe lună</li>
-      </ul>
-      <a class="pill" href="https://www.tiktok.com/@anadesigncreativ" target="_blank" rel="noopener noreferrer">
-        <svg class="tiktok" viewBox="0 0 24 24" aria-hidden="true"><use href="#tiktok-mark"/></svg>
-        Scrie-ne pe Tiktok
-      </a>
-    </div>
-  </section>
-</main>
-<footer id="contact">
-  <h2>Ai un proiect <em>în minte?</em></h2>
-  <div class="contact-links">
-    <a class="pill" href="mailto:ana@visuriweb.com">
-      <svg width="22" height="18" viewBox="0 0 24 18" aria-hidden="true">
-        <path fill="#4285f4" d="M0 4h4v14H2a2 2 0 0 1-2-2z"/>
-        <path fill="#34a853" d="M20 4h4v12a2 2 0 0 1-2 2h-2z"/>
-        <path fill="#ea4335" d="M4 1.5 12 7.5 20 1.5V7l-8 6-8-6z"/>
-        <path fill="#c5221f" d="M0 3a3 3 0 0 1 4-2v6L0 4z"/>
-        <path fill="#fbbc04" d="M20 1a3 3 0 0 1 4 2v1l-4 3z"/>
-      </svg>
-      Scrie-ne pe mail
+  <div class="actions">
+    <a class="pill" href="{{root}}proiecte/">Vezi proiectele</a>
+    <a class="text-link" href="{{root}}oferta/">Descoperă oferta</a>
+  </div>
+</section>
+<section class="wrap block" id="proiecte" aria-labelledby="sample-title">
+  <p class="label">Din portofoliu</p>
+  <div class="section-head">
+    <h2 id="sample-title">Un site pe <em>stilul tău.</em></h2>
+    <a class="text-link" href="{{root}}proiecte/">Toate proiectele</a>
+  </div>
+  <div class="sample-list">
+    <a href="{{root}}proiecte/#advent" class="sample">
+      <div class="sample-art gift"><img loading="lazy" src="{{root}}assets/advent-desktop.webp" alt="Site-ul Advent for Love, cu un cadou legat cu fundă roșie"></div>
+      <h3>Advent for Love</h3>
+      <p>Proiect publicat · Calendare digitale</p>
     </a>
-    <a class="pill" href="https://www.tiktok.com/@anadesigncreativ" target="_blank" rel="noopener noreferrer">
-      <svg class="tiktok" viewBox="0 0 24 24" aria-hidden="true"><use href="#tiktok-mark"/></svg>
-      Scrie-ne pe Tiktok
+    <a href="{{root}}proiecte/#forma" class="sample" id="forma">
+      <div class="sample-art"><img loading="lazy" src="{{root}}assets/villa.webp" alt="Vila Casa Olive și piscina la apus"></div>
+      <h3>Casa Olive</h3>
+      <p>Concept interactiv · Arhitectură</p>
+    </a>
+    <a href="{{root}}proiecte/#limone" class="sample" id="limone">
+      <div class="sample-art pasta"><img loading="lazy" src="{{root}}assets/dish-0.webp" alt="Farfurie de pappardelle din meniul interactiv"></div>
+      <h3>Limone</h3>
+      <p>Concept interactiv · Restaurant</p>
+    </a>
+    <a href="{{root}}proiecte/#axis" class="sample" id="axis">
+      <div class="sample-art audio"><img loading="lazy" src="{{root}}assets/axis.webp" alt="Căști de studio Oriselm Audio"></div>
+      <h3>Oriselm Audio</h3>
+      <p>Concept interactiv · Prezentare de produs</p>
     </a>
   </div>
-  <div class="credit">
-    <small>DA AGENTIA SRL</small>
-    <a href="#acasa" aria-label="Înapoi sus">↑</a>
+</section>
+<section class="wrap strip" id="oferta" data-offer>
+  <div>
+    <p class="label">Oferta Visuri Web</p>
+    <h2>Site de prezentare <em>300 €</em></h2>
+    <p>Design pentru mobil și desktop, animații și SEO. Domeniul și găzduirea se plătesc separat, anual.</p>
   </div>
-</footer>
+  <a href="{{root}}oferta/" class="pill primary">Ce include oferta</a>
+</section>

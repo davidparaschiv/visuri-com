@@ -1,3 +1,4 @@
+import { layout, organization } from './src/layout.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, domainToASCII } from 'node:url'
@@ -58,17 +59,20 @@ function render(site, file, source, assets) {
   const root = '../'.repeat(file.split('/').length-1) || './'
   const url = 'https://' + site.domain + '/' + encodePath(file.replace(/(^|\/)index\.html$/, '$1'))
   const meta = site.pages?.[file] || {}
-  const body = source.replaceAll('{{name}}', ()=>escape(site.name))
+  const content = source.replaceAll('{{name}}', ()=>escape(site.name))
     .replaceAll('{{domain}}', site.domain).replaceAll('{{root}}', root)
-  const heading = elementText(body, 'h1')
+  const body = layout(site, file, content, root)
+  const heading = elementText(content, 'h1')
   if (!heading) throw Error('Lipsește h1 în ' + file)
   const title = meta.title || (heading === site.name ? heading : heading+' — '+site.name)
   const desc = meta.description || elementText(body, 'p').slice(0, 170) ||
     [heading, site.domain].join(' · ')
   const image = meta.image || site.image
   if (image && !assets.includes(image)) throw Error('Imagine socială inexistentă: '+image)
+  const imageAlt = meta.imageAlt || site.imageAlt
   const social = image ? 'https://'+site.domain+'/assets/'+encodePath(image) : ''
-  const type = file === 'index.html' ? 'WebSite' : 'WebPage'
+  const type = meta.type || (file === 'index.html' ? 'WebSite' : 'WebPage')
+  const company = JSON.stringify(organization(site)).replaceAll('<','\\u003c')
   const schema = JSON.stringify({'@context':'https://schema.org','@type':type,
     '@id':url+(type === 'WebSite' ? '#website' : '#webpage'),
     name:type === 'WebSite' ? site.name : title,
@@ -94,16 +98,18 @@ function render(site, file, source, assets) {
   <meta property="og:description" content="${e(desc)}">
   <meta property="og:url" content="${url}">
   ${social ? `<meta property="og:image" content="${social}">` : ''}
-  ${social && site.imageAlt ? `<meta property="og:image:alt" content="${e(site.imageAlt)}">` : ''}
+  ${social && imageAlt ? `<meta property="og:image:alt" content="${e(imageAlt)}">` : ''}
   <meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}">
   <meta name="twitter:title" content="${e(title)}">
   <meta name="twitter:description" content="${e(desc)}">
   ${social ? `<meta name="twitter:image" content="${social}">` : ''}
-  ${social && site.imageAlt ? `<meta name="twitter:image:alt" content="${e(site.imageAlt)}">` : ''}
+  ${social && imageAlt ? `<meta name="twitter:image:alt" content="${e(imageAlt)}">` : ''}
+  <script type="application/ld+json">${company}</script>
   <script type="application/ld+json">${schema}</script>
   ${font ? `<link rel="stylesheet" href="${e(font)}" media="print" onload="this.media='all'">` : ''}
   <link rel="stylesheet" href="${root}assets/style.css">
   <script defer src="${root}assets/main.js"></script>
+  ${file === 'proiecte/index.html' ? `<script defer src="${root}assets/projects.js"></script>` : ''}
 </head>
 <body>
 ${body.trim()}
@@ -129,7 +135,7 @@ export function build(dir) {
   const hashes = new Map(list.map(f=>[f,sha(fs.readFileSync(path.join(assets,f)))]))
   for (const file of sources) {
     const {url,html,index} = render(site,file,read(path.join(pages,file)),list)
-    // The single page also loads the 3D module and menu images on demand.
+    // Include shared assets as well as modules and images loaded on demand.
     const hash = sha(html+JSON.stringify([...hashes]))
     const date = previous[file]?.hash === hash ? previous[file].date : new Date().toISOString()
     next[file] = {hash,date}

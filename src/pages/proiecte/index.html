@@ -1,0 +1,90 @@
+<section class="case" id="advent">
+  <div class="wrap split-layout">
+    <div>
+      <h1 class="label">Portofoliu Visuri Web</h1>
+      <h2 class="display">Advent <em>for Love</em></h2>
+      <p class="tag">Proiect publicat</p>
+      <p class="lead">Un calendar de cadouri digitale. Am creat o intrare animată în formă de inimă și un design care păstrează atmosfera unei scrisori de dragoste, pe telefon și pe desktop.</p>
+      <a class="text-link" href="https://advent-for-love.com/" target="_blank" rel="noopener noreferrer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/>
+        </svg>
+        Vizitează site-ul</a>
+    </div>
+    <div class="preview">
+      <div class="stage">
+        <img id="desktop" src="{{root}}assets/advent-desktop.webp" width="1360" height="960" alt="Advent for Love pe desktop, cu un cadou lângă mesajul de întâmpinare">
+        <img id="mobil" src="{{root}}assets/advent-mobil.webp" width="780" height="1688" alt="Advent for Love pe telefon, cu mesajul deasupra cadoului">
+      </div>
+      <div class="devices" role="group" aria-label="Previzualizare Advent for Love" hidden>
+        <button aria-pressed="true" aria-controls="desktop">Desktop</button>
+        <button aria-pressed="false" aria-controls="mobil">Mobil</button>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="wrap concepts" id="proiecte">
+  <h2>Concepte <em>interactive</em></h2>
+  <p>Compară lumina de zi cu cea de seară, răsfoiește meniul sau schimbă finisajul căștilor.</p>
+  <nav aria-label="Alege demonstrația">
+    <a class="text-link" href="#forma">Arhitectură</a>
+    <a class="text-link" href="#limone">Restaurant</a>
+    <a class="text-link" href="#axis">Produs</a>
+  </nav>
+</section>
+<section class="forma project" id="forma" aria-labelledby="forma-title">
+  <img class="house" src="{{root}}assets/night.webp" loading="lazy" alt="Casa Olive seara, cu ferestre luminate și reflexii în apă">
+  <img class="house day" src="{{root}}assets/villa.webp" loading="lazy" alt="Casa Olive, cu fațadă din travertin și piscină, la apus">
+  <div class="house-title">
+    <h2 id="forma-title">Casa Olive</h2>
+    <p>Studio de arhitectură</p>
+  </div>
+  <div class="split" aria-hidden="true">
+    <span>Zi</span><span>Noapte</span>
+  </div>
+  <input type="range" min="0" max="100" value="55" id="light" aria-label="Compară imaginea de zi cu cea de noapte">
+</section>
+
+<section class="limone project" id="limone" aria-labelledby="limone-title">
+  <h2 id="limone-title"><img src="{{root}}assets/limone.webp" loading="lazy" alt="Limone"></h2>
+  <div class="categories" role="group" aria-label="Categorii de preparate">
+    <button aria-pressed="true">Paste</button>
+    <button aria-pressed="false">Pizza</button>
+    <button aria-pressed="false">Desert</button>
+  </div>
+  <div class="plate">
+    <img id="dish" src="{{root}}assets/dish-0.webp" alt="Pappardelle" loading="lazy" draggable="false">
+  </div>
+  <div class="menu">
+    <button class="prev" aria-label="Preparatul anterior"></button>
+    <div aria-live="polite" aria-atomic="true">
+      <h3>Pappardelle</h3>
+      <p>Roșii, busuioc, parmezan</p>
+    </div>
+    <button class="next" aria-label="Preparatul următor"></button>
+  </div>
+</section>
+
+<section class="axis project" id="axis" aria-labelledby="axis-title">
+  <div class="model"><span class="wordmark">Oriselm Audio</span><span class="model-code">HX–01</span></div>
+  <div class="axis-intro">
+    <h2 id="axis-title">Sunet de studio.</h2>
+    <p>Descoperă căștile HX–01 din orice unghi și alege finisajul care ți se potrivește.</p>
+  </div>
+  <div class="viewer">
+    <img loading="lazy" src="{{root}}assets/axis.webp" alt="Căști de studio Oriselm Audio HX–01">
+    <canvas aria-hidden="true"></canvas>
+    <input type="range" min="0" max="360" value="0" aria-label="Rotește căștile" disabled>
+  </div>
+  <button class="orbit" aria-label="Rotește căștile la 360 de grade" disabled>Rotește 360°</button>
+  <div class="finishes" role="group" aria-label="Finisajul căștilor">
+    <button aria-label="Argintiu" aria-pressed="true" data-color="#dadce0"></button>
+    <button aria-label="Grafit" aria-pressed="false" data-color="#53575d"></button>
+    <button aria-label="Portocaliu" aria-pressed="false" data-color="#f16b25"></button>
+  </div>
+  <div class="finish">Finisaj <span aria-live="polite">Argintiu</span></div>
+</section>
+<div class="wrap strip">
+  <h2>Ce putem crea <em>pentru tine?</em></h2>
+  <a class="pill primary" href="{{root}}oferta/">Vezi oferta</a>
+</div>

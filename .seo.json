@@ -1,6 +1,26 @@
 {
+  "confidentialitate/index.html": {
+    "hash": "3c36f579d4600b9393755fb5696b363ac464f269d96a2d960c3809cca20917e4",
+    "date": "2026-12-25T08:22:17.884Z"
+  },
+  "contact/index.html": {
+    "hash": "fe6bd146c60adf1c2ab944fe1070afdb2926a4c84ad6d22ea03c3ba1968979d8",
+    "date": "2026-12-25T08:22:17.892Z"
+  },
+  "despre-noi/index.html": {
+    "hash": "4c16f86c2ac53bd078047428bb0ebcc10580a25cf3374293bda13bc881d15ba7",
+    "date": "2026-12-25T08:22:17.892Z"
+  },
   "index.html": {
-    "hash": "5ff86ee484bb5dd5dd173cdc1eb4f1b34cbf5060260e1dcba6659e8178b71572",
-    "date": "2026-12-22T08:30:27.331Z"
+    "hash": "6eec7f7c607ac365a545154344b52fe9642ab3a1556de3d1b23ade9815ba30a0",
+    "date": "2026-12-25T08:22:17.895Z"
+  },
+  "oferta/index.html": {
+    "hash": "3e91018270320886ed98c770d7fd6c4a7e65c259455d2be1eb9292908159b8b6",
+    "date": "2026-12-25T08:22:17.895Z"
+  },
+  "proiecte/index.html": {
+    "hash": "8afaa21bb7e0719713995ee0ab3aa25fb3eb44aef6649c8a266231e329b68aaf",
+    "date": "2026-12-25T08:22:17.895Z"
   }
 }
